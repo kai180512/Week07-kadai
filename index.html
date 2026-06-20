@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Week07 課題</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen bg-zinc-100 m-6">
+
+  <!-- TODO: header -->
+  <header class="flex justify-between items-center mx-6 max-w-md mx-auto mb-3">
+    <h2 class="text-xl font-bold">TODOリスト</h2>
+    <p class="font-bold bg-purple-100 text-purple-900 p-1 items-center rounded">Week07課題</p>
+  </header>
+  <main class="mx-auto max-w-2xl px-6 py-10">
+    <div class="flex flex-col md:flex-row gap-4 px-2">
+      <div class="flex-1 rounded-xl shadow-lg bg-blue-600 p-6 mb-6">
+        <p class="text-gray-100 mb-2">今日のタスク</p>
+        <p id="task" class="text-3xl text-white font-bold my-1">0件</p>
+      </div>
+      <div class="flex-1 rounded-xl shadow-lg bg-green-600 p-6 mb-6">
+        <p class="text-gray-100 mb-2">完了済み</p>
+        <p id="complete" class="text-3xl text-white font-bold my-1">0件</p>
+      </div>
+    </div>
+      <button id="addtask"
+       class="w-full bg-purple-700 hover:bg-purple-800 text-center text-white font-bold p-3 rounded-xl mb-6">
+       タスクを追加</button>
+      <input id="tasklist" type="string" placeholder="タスクを入力してください" class="w-full p-2 bg-white rounded-lg mb-4">
+    <!-- TODO: 2カラム + チェックリスト -->
+    <ul id="List" class="space-y-2 rounded items-center"></ul>
+
+    </main>
+
+  <script>
+    let taskCounter = 0;
+    let completeCounter = 0;
+    const tasknumber = document.querySelector("#task");
+    const completenumber = document.querySelector("#complete");
+    const addbtn = document.querySelector("#addtask");
+    const Inputlist = document.querySelector("#tasklist");
+    const List = document.querySelector("#List");
+    addbtn.addEventListener("click", () => {
+      const text = Inputlist.value;
+      if(text === ""){
+        return ;
+      }
+      const item = document.createElement("li");
+      item.className = "text-sm border-b border-black mx-4";
+      const span = document.createElement("span");
+      span.textContent = text;
+      const doneBtn = document.createElement("button");
+      doneBtn.textContent = "完了";
+      doneBtn.className = "text-sm text-white bg-yellow-400 rounded m-4 p-1";
+      const deleteBtn = document.createElement("button");
+      deleteBtn.textContent = "削除";
+      deleteBtn.className = "text-sm text-white hover:text-red-600 bg-blue-600 rounded p-1";
+      taskCounter++;
+      task.textContent = taskCounter + "件";
+      complete.textContent = completeCounter + "件";
+      List.classList.add("bg-white");
+    
+      doneBtn.addEventListener("click", () => {
+          span.classList.add("line-through");
+          span.classList.add("text-gray-400");
+          item.appendChild(deleteBtn);
+    });
+
+    deleteBtn.addEventListener("click", () => {
+        item.remove();
+        taskCounter--;
+        completeCounter++;
+        task.textContent = taskCounter + "件";
+        complete.textContent = completeCounter + "件";
+    });
+
+    item.appendChild(span);
+    item.appendChild(doneBtn);
+    List.appendChild(item);
+
+     Inputlist.value = "";
+    });
+
+
+
+  </script>
+</body>
+
+</html>
